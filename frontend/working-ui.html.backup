@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Albion Meat Locker SOP Documentation System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .sidebar {
+      transition: all 0.3s;
+    }
+    .sidebar.collapsed {
+      width: 70px;
+    }
+    .sidebar.collapsed .sidebar-text {
+      display: none;
+    }
+    .sidebar.collapsed .logo-text {
+      display: none;
+    }
+    .content-area {
+      transition: all 0.3s;
+    }
+    .page-content {
+      display: none;
+    }
+    .page-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar bg-gray-800 text-white w-64 flex flex-col">
+      <div class="p-4 flex items-center space-x-2 border-b border-gray-700">
+        <div class="h-8 w-8 bg-blue-600 rounded flex items-center justify-center">
+          <span class="text-white font-bold text-sm">AL</span>
+        </div>
+        <span class="logo-text font-bold text-xl">Albion Meat Locker</span>
+      </div>
+      
+      <!-- User profile -->
+      <div class="p-4 border-b border-gray-700">
+        <div class="flex items-center space-x-3">
+          <div class="h-10 w-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold">
+            <span>AD</span>
+          </div>
+          <div class="user-info">
+            <div class="font-medium">Admin User</div>
+            <div class="text-xs text-gray-400">Administrator</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Navigation -->
+      <nav class="flex-1 overflow-y-auto">
+        <ul class="space-y-1 p-2">
+          <li>
+            <a href="#" onclick="showPage('dashboard')" class="nav-item flex items-center p-3 rounded-md bg-gray-700" data-page="dashboard">
+              <i class="fas fa-tachometer-alt mr-3"></i>
+              <span class="sidebar-text">Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="showPage('sop-forms')" class="nav-item flex items-center p-3 rounded-md hover:bg-gray-700" data-page="sop-forms">
+              <i class="fas fa-file-alt mr-3"></i>
+              <span class="sidebar-text">SOP Forms</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="showPage('form-templates')" class="nav-item flex items-center p-3 rounded-md hover:bg-gray-700" data-page="form-templates">
+              <i class="fas fa-clipboard-list mr-3"></i>
+              <span class="sidebar-text">Form Templates</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="showPage('submissions')" class="nav-item flex items-center p-3 rounded-md hover:bg-gray-700" data-page="submissions">
+              <i class="fas fa-clipboard-check mr-3"></i>
+              <span class="sidebar-text">Submissions</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="showPage('approvals')" class="nav-item flex items-center p-3 rounded-md hover:bg-gray-700" data-page="approvals">
+              <i class="fas fa-check-circle mr-3"></i>
+              <span class="sidebar-text">Approvals</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="showPage('users')" class="nav-item flex items-center p-3 rounded-md hover:bg-gray-700" data-page="users">
+              <i class="fas fa-users mr-3"></i>
+              <span class="sidebar-text">Users</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="showPage('admin')" class="nav-item flex items-center p-3 rounded-md hover:bg-gray-700" data-page="admin">
+              <i class="fas fa-cog mr-3"></i>
+              <span class="sidebar-text">Admin Panel</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <!-- Logout -->
+      <div class="p-4 border-t border-gray-700">
+        <button class="w-full flex items-center justify-center p-2 rounded-md hover:bg-gray-700">
+          <i class="fas fa-sign-out-alt mr-2"></i>
+          <span class="sidebar-text">Logout</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-area flex-1 overflow-y-auto">
+      <!-- Top Navigation -->
+      <header class="bg-white shadow-sm">
+        <div class="flex justify-between items-center p-4">
+          <div class="flex items-center">
+            <button id="toggleSidebar" class="mr-4 text-gray-600 hover:text-gray-900">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h1 id="pageTitle" class="text-xl font-semibold text-gray-800">Dashboard</h1>
+          </div>
+          <div class="flex items-center space-x-4">
+            <div class="relative">
+              <button class="text-gray-600 hover:text-gray-900">
+                <i class="fas fa-bell"></i>
+                <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-red-500"></span>
+              </button>
+            </div>
+            <div class="relative">
+              <button class="text-gray-600 hover:text-gray-900">
+                <i class="fas fa-envelope"></i>
+                <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-blue-500"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Page -->
+      <div id="dashboard" class="page-content active p-6">
+        <div class="space-y-6">
+          <!-- Stats Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-lg shadow p-6">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-gray-500">Pending SOPs</p>
+                  <h3 class="text-2xl font-bold mt-2">5</h3>
+                </div>
+                <div class="bg-blue-100 p-3 rounded-full">
+                  <i class="fas fa-file-alt text-blue-600"></i>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-gray-500">Approved SOPs</p>
+                  <h3 class="text-2xl font-bold mt-2">12</h3>
+                </div>
+                <div class="bg-green-100 p-3 rounded-full">
+                  <i class="fas fa-check-circle text-green-600"></i>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-gray-500">Needs Revision</p>
+                  <h3 class="text-2xl font-bold mt-2">3</h3>
+                </div>
+                <div class="bg-yellow-100 p-3 rounded-full">
+                  <i class="fas fa-exclamation-circle text-yellow-600"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Recent Submissions Table -->
+          <div class="bg-white rounded-lg shadow p-6">
+            <div class="flex justify-between items-center mb-6">
+              <h2 class="text-lg font-semibold">Recent SOP Submissions</h2>
+              <a href="#" class="text-blue-600 hover:text-blue-800">View All</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                  <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">SOP ID</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Submitted By</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                  <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">SOP-001</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Meat Processing</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">John Doe</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-15</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Approved</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <a href="#" class="text-blue-600 hover:text-blue-900 mr-3">View</a>
+                      <button class="text-gray-600 hover:text-gray-900">Print</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">SOP-002</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Packaging</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Jane Smith</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-18</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pending</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <a href="#" class="text-blue-600 hover:text-blue-900 mr-3">View</a>
+                      <button class="text-gray-600 hover:text-gray-900">Print</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOP Forms Page -->
+      <div id="sop-forms" class="page-content p-6">
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="text-2xl font-bold mb-4">SOP Forms</h2>
+          <p class="text-gray-600 mb-6">Manage and create Standard Operating Procedure forms.</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+              <h3 class="font-semibold text-lg mb-2">Meat Processing SOP</h3>
+              <p class="text-gray-600 text-sm mb-4">Standard procedures for meat processing operations</p>
+              <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">View Form</button>
+            </div>
+            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+              <h3 class="font-semibold text-lg mb-2">Packaging SOP</h3>
+              <p class="text-gray-600 text-sm mb-4">Guidelines for proper packaging procedures</p>
+              <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">View Form</button>
+            </div>
+            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+              <h3 class="font-semibold text-lg mb-2">Storage SOP</h3>
+              <p class="text-gray-600 text-sm mb-4">Proper storage and temperature control procedures</p>
+              <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">View Form</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Templates Page -->
+      <div id="form-templates" class="page-content p-6">
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="text-2xl font-bold mb-4">Form Templates</h2>
+          <p class="text-gray-600 mb-6">Manage form templates and create new ones.</p>
+          
+          <div class="mb-4">
+            <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+              <i class="fas fa-plus mr-2"></i>Create New Template
+            </button>
+          </div>
+          
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Template Name</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Created</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Sanitation Checklist</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Sanitation</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-10</td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Active</span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <a href="#" class="text-blue-600 hover:text-blue-900 mr-3">Edit</a>
+                    <a href="#" class="text-red-600 hover:text-red-900">Delete</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other pages would go here -->
+      <div id="submissions" class="page-content p-6">
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="text-2xl font-bold mb-4">SOP Submissions</h2>
+          <p class="text-gray-600">View and manage all SOP submissions.</p>
+        </div>
+      </div>
+
+      <div id="approvals" class="page-content p-6">
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="text-2xl font-bold mb-4">Approvals</h2>
+          <p class="text-gray-600">Review and approve pending SOP submissions.</p>
+        </div>
+      </div>
+
+      <div id="users" class="page-content p-6">
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="text-2xl font-bold mb-4">User Management</h2>
+          <p class="text-gray-600">Manage users and their roles in the system.</p>
+        </div>
+      </div>
+
+      <div id="admin" class="page-content p-6">
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="text-2xl font-bold mb-4">Admin Panel</h2>
+          <p class="text-gray-600">System administration and configuration settings.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle sidebar
+    document.getElementById('toggleSidebar').addEventListener('click', function() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+    });
+
+    // Show different pages
+    function showPage(pageId) {
+      // Hide all pages
+      const pages = document.querySelectorAll('.page-content');
+      pages.forEach(page => page.classList.remove('active'));
+      
+      // Show selected page
+      document.getElementById(pageId).classList.add('active');
+      
+      // Update page title
+      const titles = {
+        'dashboard': 'Dashboard',
+        'sop-forms': 'SOP Forms',
+        'form-templates': 'Form Templates',
+        'submissions': 'SOP Submissions',
+        'approvals': 'Approvals',
+        'users': 'User Management',
+        'admin': 'Admin Panel'
+      };
+      document.getElementById('pageTitle').textContent = titles[pageId];
+      
+      // Update active nav item
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(item => item.classList.remove('bg-gray-700'));
+      document.querySelector(`[data-page="${pageId}"]`).classList.add('bg-gray-700');
+    }
+  </script>
+</body>
+</html>

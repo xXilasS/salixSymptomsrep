@@ -1,0 +1,13 @@
+{
+  "timestamp": "2025-06-04T01:34:45.815Z",
+  "vulnerabilities": [],
+  "warnings": [
+    "NODE_ENV not set to production"
+  ],
+  "recommendations": [
+    "Review and address all security warnings",
+    "Implement additional security controls to achieve excellent rating"
+  ],
+  "score": 85,
+  "status": "GOOD"
+}

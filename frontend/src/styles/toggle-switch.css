@@ -1,0 +1,74 @@
+/* Toggle Switch Styles */
+.toggle-checkbox {
+  right: 0;
+  z-index: 1;
+  border-color: #4b5563;
+  transition: all 0.3s;
+}
+
+.toggle-checkbox:checked {
+  right: 6px;
+  border-color: #3b82f6;
+}
+
+.toggle-label {
+  transition: background-color 0.3s;
+}
+
+.toggle-checkbox:checked + .toggle-label {
+  background-color: #3b82f6;
+}
+
+/* Dark mode adjustments */
+.dark-theme .toggle-checkbox {
+  border-color: #6b7280;
+}
+
+.dark-theme .toggle-checkbox:checked {
+  border-color: #60a5fa;
+}
+
+.dark-theme .toggle-checkbox:checked + .toggle-label {
+  background-color: #2563eb;
+}
+
+/* Hover effects */
+.toggle-label:hover {
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+/* Focus styles for accessibility */
+.toggle-checkbox:focus + .toggle-label {
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+}
+
+/* Disabled state */
+.toggle-checkbox:disabled + .toggle-label {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Animation */
+.toggle-checkbox, .toggle-label {
+  transition: all 0.3s ease;
+}
+
+/* Size variants */
+.toggle-sm .toggle-checkbox {
+  width: 4px;
+  height: 4px;
+}
+
+.toggle-sm .toggle-label {
+  height: 4px;
+}
+
+.toggle-lg .toggle-checkbox {
+  width: 8px;
+  height: 8px;
+}
+
+.toggle-lg .toggle-label {
+  height: 8px;
+}

@@ -1,0 +1,19 @@
+nohup: ignoring input
+🔧 Environment check:
+PORT: 3001
+NODE_ENV: development
+MONGODB_URI exists: true
+JWT_SECRET exists: true
+Current working directory: /home/salix/salix-sop-system/backend
+__dirname: /home/salix/salix-sop-system/backend
+🛡️ Adding security middleware...
+✅ Security middleware active!
+🔧 Development mode: Frontend served by Vite, backend serves API only
+🔗 Connecting to MongoDB...
+📍 MongoDB URI: Atlas URI found
+🧹 Cleaned MongoDB URI of deprecated parameters
+🚀 Server running on port 3001
+📊 Health check: http://localhost:3001/api/health
+📚 API Base URL: http://localhost:3001/api
+✅ MongoDB connected successfully
+✅ Email service configured successfully

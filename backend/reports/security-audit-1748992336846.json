@@ -1,0 +1,31 @@
+{
+  "timestamp": "2025-06-03T23:12:16.024Z",
+  "vulnerabilities": [],
+  "warnings": [
+    "NODE_ENV not set to production",
+    "src/config/db.js: Console.log statements found (potential information disclosure) (1 occurrences)",
+    "src/controllers/auth.controller.js: Console.log statements found (potential information disclosure) (11 occurrences)",
+    "src/controllers/sopSubmission.controller.js: Console.log statements found (potential information disclosure) (14 occurrences)",
+    "src/routes/sopStatus.js: Console.log statements found (potential information disclosure) (8 occurrences)",
+    "src/scripts/create-admin.js: Console.log statements found (potential information disclosure) (8 occurrences)",
+    "src/scripts/create-sample-submissions.js: Console.log statements found (potential information disclosure) (4 occurrences)",
+    "src/scripts/create-sample-templates.js: Console.log statements found (potential information disclosure) (4 occurrences)",
+    "src/scripts/create-sample-tenants-locations.js: Console.log statements found (potential information disclosure) (6 occurrences)",
+    "src/scripts/import-sop-forms.js: Console.log statements found (potential information disclosure) (9 occurrences)",
+    "src/scripts/init-db.js: Console.log statements found (potential information disclosure) (3 occurrences)",
+    "src/scripts/seedData.js: Console.log statements found (potential information disclosure) (16 occurrences)",
+    "src/scripts/view-ip-log.js: Console.log statements found (potential information disclosure) (6 occurrences)",
+    "src/server.js: Console.log statements found (potential information disclosure) (1 occurrences)",
+    "src/services/digitalSignatureService.js: Console.log statements found (potential information disclosure) (5 occurrences)",
+    "src/services/emailService.js: Console.log statements found (potential information disclosure) (2 occurrences)",
+    "src/services/pdfService.js: Console.log statements found (potential information disclosure) (6 occurrences)",
+    "src/services/searchService.js: Console.log statements found (potential information disclosure) (2 occurrences)",
+    "src/utils/ipLogger.js: Console.log statements found (potential information disclosure) (2 occurrences)"
+  ],
+  "recommendations": [
+    "Review and address all security warnings",
+    "Implement additional security controls to achieve excellent rating"
+  ],
+  "score": 55,
+  "status": "POOR"
+}

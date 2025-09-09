@@ -1,0 +1,44 @@
+{
+  "name": "salix-sop-system",
+  "version": "1.0.0",
+  "description": "Salix SOP Documentation System",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" --names \"backend,frontend\" --prefix-colors \"blue,green\"",
+    "dev:backend": "cd backend && node working-server.js",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "cd backend && npm ci && cd ../frontend && npm ci && npm run build",
+    "start": "cd backend && node start-production.js",
+    "start:old": "cd backend && node working-server.js",
+    "install:all": "cd backend && npm ci && cd ../frontend && npm ci",
+    "build:frontend": "cd frontend && npm run build",
+    "start:backend": "cd backend "start:backend": "cd backend && node working-server.js""start:backend": "cd backend && node working-server.js" node start-production.js",
+    "audit:backend": "cd backend && node ../scripts/audit-backend.js",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "test:e2e": "cd e2e && npm test",
+    "test:coverage": "npm run test:backend -- --coverage && npm run test:frontend -- --coverage",
+    "lint": "npm run lint:backend && npm run lint:frontend",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    "security:audit": "npm audit && cd backend && npm audit && cd ../frontend && npm audit",
+    "docker:build": "docker build -t salix-sop-system .",
+    "docker:run": "docker run -p 3000:3000 salix-sop-system"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^7.5.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "sop",
+    "documentation",
+    "usda",
+    "compliance"
+  ],
+  "author": "Salix",
+  "license": "MIT"
+}

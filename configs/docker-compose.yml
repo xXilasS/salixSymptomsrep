@@ -1,0 +1,124 @@
+# Docker Compose for Salix SOP System
+# Development and production configurations
+
+version: '3.8'
+
+# Shared networks
+networks:
+  salix-network:
+    driver: bridge
+
+# Shared volumes
+volumes:
+  mongodb_data:
+    driver: local
+  backend_logs:
+    driver: local
+  backend_uploads:
+    driver: local
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0-jammy
+    container_name: salix-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-password123}
+      MONGO_INITDB_DATABASE: ${MONGO_DATABASE:-salix_sop}
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - salix-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Backend API Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: ${NODE_ENV:-development}
+      args:
+        NODE_ENV: ${NODE_ENV:-development}
+    container_name: salix-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: ${BACKEND_PORT:-3001}
+      MONGODB_URI: ${MONGODB_URI:-mongodb://admin:password123@mongodb:27017/salix_sop?authSource=admin}
+      JWT_SECRET: ${JWT_SECRET:-your-super-secret-jwt-key-change-in-production}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports:
+      - "${BACKEND_PORT:-3001}:${BACKEND_PORT:-3001}"
+    volumes:
+      # Development: Mount source code for hot reload
+      - ./backend:/app:${VOLUME_CONSISTENCY:-delegated}
+      - /app/node_modules
+      # Production: Mount only necessary directories
+      - backend_logs:/app/logs
+      - backend_uploads:/app/uploads
+    networks:
+      - salix-network
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${BACKEND_PORT:-3001}/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Frontend Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: ${NODE_ENV:-development}
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:3001/api}
+        VITE_NODE_ENV: ${NODE_ENV:-development}
+    container_name: salix-frontend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:3001/api}
+      VITE_NODE_ENV: ${NODE_ENV:-development}
+    ports:
+      - "${FRONTEND_PORT:-5173}:${FRONTEND_PORT:-5173}"
+    volumes:
+      # Development: Mount source code for hot reload
+      - ./frontend:/app:${VOLUME_CONSISTENCY:-delegated}
+      - /app/node_modules
+    networks:
+      - salix-network
+    depends_on:
+      backend:
+        condition: service_healthy
+
+# Environment file template (.env)
+# Copy this to .env and customize for your environment
+#
+# NODE_ENV=development
+# BACKEND_PORT=3001
+# FRONTEND_PORT=5173
+# MONGO_PORT=27017
+# MONGO_ROOT_USERNAME=admin
+# MONGO_ROOT_PASSWORD=password123
+# MONGO_DATABASE=salix_sop
+# MONGODB_URI=mongodb://admin:password123@mongodb:27017/salix_sop?authSource=admin
+# JWT_SECRET=your-super-secret-jwt-key-change-in-production
+# CORS_ORIGIN=http://localhost:5173
+# LOG_LEVEL=info
+# VITE_API_URL=http://localhost:3001/api
+# VITE_NODE_ENV=development
+# VOLUME_CONSISTENCY=delegated

@@ -1,0 +1,388 @@
+/* Mobile Responsive Scaling for All Screen Sizes */
+
+/* CSS Custom Properties for Dynamic Scaling */
+:root {
+  --mobile-scale: 1;
+  --screen-width: 100vw;
+  --screen-height: 100vh;
+}
+
+/* Extra Small Phones (iPhone SE, etc.) */
+@media (max-width: 374px) {
+  :root {
+    --mobile-scale: 0.85;
+  }
+  
+  .mobile-scale {
+    transform: scale(0.85);
+    transform-origin: top left;
+  }
+  
+  /* Reduce font sizes for very small screens */
+  .text-lg { font-size: 1rem !important; }
+  .text-xl { font-size: 1.125rem !important; }
+  .text-2xl { font-size: 1.25rem !important; }
+  
+  /* Reduce padding and margins */
+  .p-4 { padding: 0.75rem !important; }
+  .p-6 { padding: 1rem !important; }
+  .space-y-4 > * + * { margin-top: 0.75rem !important; }
+  .space-y-6 > * + * { margin-top: 1rem !important; }
+}
+
+/* Small Phones (iPhone 12 mini, etc.) */
+@media (max-width: 414px) and (min-width: 375px) {
+  :root {
+    --mobile-scale: 0.92;
+  }
+  
+  .mobile-scale {
+    transform: scale(0.92);
+    transform-origin: top left;
+  }
+}
+
+/* Ensure content doesn't overflow on small screens */
+@media (max-width: 768px) {
+  * {
+    box-sizing: border-box;
+  }
+  
+  .overflow-hidden-mobile {
+    overflow-x: hidden;
+  }
+  
+  /* Make sure cards don't break layout */
+  .mobile-card {
+    min-width: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  /* Responsive button sizing */
+  .mobile-button {
+    min-height: 44px; /* iOS touch target minimum */
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+  }
+  
+  /* Responsive text sizing */
+  .mobile-text-responsive {
+    font-size: clamp(0.75rem, 2.5vw, 1rem);
+  }
+  
+  .mobile-heading-responsive {
+    font-size: clamp(1rem, 4vw, 1.5rem);
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+  .mobile-landscape-compact {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+  
+  .mobile-header-compact {
+    padding: 0.5rem 1rem !important;
+  }
+  
+  .mobile-bottom-bar-compact {
+    padding: 0.25rem 0.5rem !important;
+  }
+}
+
+/* Viewport units that work consistently */
+.mobile-full-height {
+  height: 100vh;
+  height: 100dvh; /* Dynamic viewport height for mobile browsers */
+}
+
+/* Mobile layout fixes for portrait mode */
+@media (max-width: 768px) {
+  .mobile-main-content {
+    padding-top: 60px; /* Account for mobile header */
+    padding-bottom: 80px; /* Account for bottom tab bar */
+    min-height: calc(100vh - 140px); /* Total height minus header and bottom bar */
+  }
+
+  .mobile-content-container {
+    max-width: 100vw;
+    overflow-x: hidden;
+    padding: 0.5rem;
+  }
+}
+
+/* PORTRAIT MODE SPECIFIC OPTIMIZATIONS */
+@media (max-width: 768px) and (orientation: portrait) {
+  /* Ensure proper spacing in portrait mode */
+  .mobile-portrait-spacing {
+    padding: 0.75rem 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Compact cards for portrait */
+  .mobile-portrait-card {
+    padding: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  /* Smaller text in portrait to fit more content */
+  .mobile-portrait-text {
+    font-size: 0.875rem !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Compact headers in portrait */
+  .mobile-portrait-header {
+    padding: 0.5rem !important;
+    font-size: 1rem !important;
+  }
+
+  /* Grid adjustments for portrait */
+  .mobile-portrait-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.5rem !important;
+  }
+
+  /* Button adjustments for portrait */
+  .mobile-portrait-button {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.875rem !important;
+    min-height: 40px !important;
+  }
+
+  /* Stats cards in single column for portrait */
+  .mobile-portrait-stats {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+  }
+}
+
+.mobile-safe-area {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Smooth scaling transitions */
+.mobile-scale-transition {
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Prevent horizontal scroll on mobile */
+.mobile-no-scroll {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Touch-friendly interactive elements */
+.mobile-touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Prevent double-tap zoom on iOS */
+  touch-action: manipulation;
+  /* Ensure button is always clickable */
+  position: relative;
+  z-index: 10;
+  /* Prevent text selection on touch */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Responsive grid that adapts to screen size */
+.mobile-responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 374px) {
+  .mobile-responsive-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+/* Ensure text doesn't overflow */
+.mobile-text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-text-wrap {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Mobile Drawer Specific Styles */
+.mobile-drawer-backdrop {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 9998 !important;
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+}
+
+.mobile-drawer-panel {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 9999 !important;
+  background-color: white !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Portrait mode drawer adjustments */
+@media (max-width: 768px) and (orientation: portrait) {
+  .mobile-drawer-panel {
+    width: min(340px, 90vw) !important;
+    max-width: 90vw !important;
+    min-width: 280px !important;
+  }
+
+  /* Ensure drawer content is scrollable */
+  .mobile-drawer-panel .flex-1 {
+    overflow-y: auto !important;
+    max-height: calc(100vh - 180px) !important;
+    flex: 1 !important;
+  }
+
+  /* Compact drawer header in portrait */
+  .mobile-drawer-panel .bg-gradient-to-r {
+    padding: 1rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Ensure footer is visible */
+  .mobile-drawer-panel .border-t {
+    flex-shrink: 0 !important;
+    padding: 0.75rem !important;
+  }
+
+  /* Better menu item spacing in portrait */
+  .mobile-drawer-panel .py-4 {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+}
+
+/* Landscape mode drawer adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+  .mobile-drawer-panel {
+    width: min(280px, 75vw) !important;
+  }
+
+  /* More compact in landscape */
+  .mobile-drawer-panel .bg-gradient-to-r {
+    padding: 0.75rem !important;
+  }
+
+  .mobile-drawer-panel .py-4 {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+}
+
+/* Hamburger Menu Enhancements - Glitch Prevention */
+.mobile-header-show {
+  /* Ensure header is always visible and clickable */
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  /* Prevent layout shifts */
+  contain: layout style;
+}
+
+/* Mobile Drawer Backdrop */
+.mobile-drawer-backdrop {
+  /* Ensure backdrop covers entire screen in all orientations */
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  /* Support for iOS Safari viewport units */
+  height: 100dvh !important;
+  /* Prevent scrolling behind drawer */
+  overscroll-behavior: contain;
+}
+
+/* Orientation Change Handling */
+@media (orientation: landscape) and (max-height: 500px) {
+  .mobile-header-compact {
+    /* Slightly reduce padding in landscape mode */
+    padding: 0.5rem 0.75rem !important;
+  }
+
+  .mobile-touch-target {
+    /* Ensure touch targets remain accessible in landscape */
+    min-height: 40px;
+    min-width: 40px;
+  }
+}
+
+@media (orientation: portrait) {
+  .mobile-header-compact {
+    /* Standard padding in portrait mode */
+    padding: 0.75rem 1rem !important;
+  }
+}
+
+/* Prevent hamburger menu glitches during orientation changes */
+@media (max-width: 768px) {
+  .mobile-full-width {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Ensure hamburger button is always accessible */
+  .mobile-touch-target {
+    /* Force hardware acceleration for smooth interactions */
+    transform: translateZ(0);
+    will-change: transform;
+  }
+}
+
+/* Intermediate breakpoint handling - ensures smooth transition */
+@media (min-width: 481px) and (max-width: 768px) {
+  /* Force mobile mode for tablets and medium screens */
+  .desktop-sidebar {
+    display: none !important;
+  }
+
+  .mobile-header-show {
+    display: flex !important;
+  }
+
+  .mobile-bottom-bar-show {
+    display: flex !important;
+  }
+
+  /* Ensure main content adjusts properly */
+  .mobile-main-content {
+    padding-top: 60px !important;
+    padding-bottom: 80px !important;
+    margin-left: 0 !important;
+  }
+}
