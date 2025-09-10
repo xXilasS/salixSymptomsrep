@@ -16,6 +16,7 @@ const cookieParser = require('cookie-parser');
 const compression = require('compression');
 
 const connectDB = require('./config/db');
+const { connectSymptomScreeningDB } = require('./config/symptomScreeningDb');
 const { protect } = require('./middleware/auth');
 const { errorHandler } = require('./middleware/errorHandler');
 const { securityMonitoring } = require('./middleware/securityMonitoring');
@@ -23,15 +24,24 @@ const { securityMonitoring } = require('./middleware/securityMonitoring');
 // Create Express app
 const app = express();
 
-// Connect to database (only if not in test environment)
+// Connect to databases (only if not in test environment)
 if (process.env.NODE_ENV !== 'test') {
+  // Connect to main Salix SOP database
   connectDB().catch(err => {
-    console.error('Failed to connect to database:', err.message);
+    console.error('Failed to connect to main database:', err.message);
     // Don't exit in production, allow app to start for health checks
     if (process.env.NODE_ENV === 'development') {
       process.exit(1);
     }
   });
+
+  // Connect to symptom screening database
+  if (process.env.ENABLE_SYMPTOM_SCREENING !== 'false') {
+    connectSymptomScreeningDB().catch(err => {
+      console.error('Failed to connect to symptom screening database:', err.message);
+      console.log('Symptom screening features will be disabled');
+    });
+  }
 }
 
 // Security middleware - Comprehensive security headers
@@ -207,6 +217,7 @@ app.use('/api/locations', protect, require('./routes/location.routes'));
 app.use('/api/digital-signature', protect, require('./routes/digitalSignature.routes'));
 app.use('/api/form-fields', protect, require('./routes/formFieldDefinition.routes'));
 app.use('/api/system-config', protect, require('./routes/systemConfiguration.routes'));
+app.use('/api/symptom-screening', require('./routes/symptomScreening.routes'));
 
 // 404 handler for undefined routes
 app.use('*', (req, res) => {

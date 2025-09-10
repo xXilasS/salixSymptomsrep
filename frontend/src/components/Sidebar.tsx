@@ -61,18 +61,15 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: 'fas fa-tachometer-alt' },
-    { id: 'sop-forms', label: 'SOP Forms', icon: 'fas fa-file-alt' },
-    { id: 'submissions', label: 'My Submissions', icon: 'fas fa-paper-plane' },
-    {
-      id: 'corrections',
-      label: 'My Corrections',
-      icon: 'fas fa-exclamation-triangle',
-      ...(correctionsCount > 0 && { badge: correctionsCount })
-    },
-    { id: 'approvals', label: 'Review & Approve', icon: 'fas fa-check-circle', roles: ['admin', 'qa', 'usda'] },
-    { id: 'reports', label: 'Reports', icon: 'fas fa-chart-bar', roles: ['admin', 'usda'] },
-    { id: 'security', label: 'Security Settings', icon: 'fas fa-shield-alt' },
-    { id: 'admin', label: 'Admin Panel', icon: 'fas fa-cog' } // Temporarily removed role restriction
+    { id: 'screening-guides', label: 'Screening Guides', icon: 'fas fa-list-check' },
+    { id: 'active-screenings', label: 'Active Screenings', icon: 'fas fa-play-circle' },
+    { id: 'screening-results', label: 'Results & History', icon: 'fas fa-clipboard-list' },
+    { id: 'guide-builder', label: 'Guide Builder', icon: 'fas fa-tools', roles: ['admin', 'qa'] },
+    { id: 'analytics', label: 'Analytics', icon: 'fas fa-chart-line' },
+    { id: 'patient-management', label: 'Patient Management', icon: 'fas fa-users' },
+    { id: 'compliance-reports', label: 'Compliance Reports', icon: 'fas fa-file-medical', roles: ['admin', 'qa'] },
+    { id: 'settings', label: 'Settings', icon: 'fas fa-cog' },
+    { id: 'admin', label: 'Admin Panel', icon: 'fas fa-shield-alt', roles: ['admin'] }
   ];
 
   const isMenuItemVisible = (item: any) => {
@@ -115,7 +112,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         />
         {!collapsed && (
           <span className="logo-text font-bold text-xl drop-shadow-sm flex items-center h-16">
-            <span className="text-gray-800" style={{ color: '#1f2937' }}>Salix </span><span className="text-teal-600" style={{ color: '#0d9488' }}>SOP</span>
+            <span className="text-gray-800" style={{ color: '#1f2937' }}>Salix </span><span className="text-teal-600" style={{ color: '#0d9488' }}>Symptoms</span>
           </span>
         )}
       </div>

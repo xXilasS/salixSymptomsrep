@@ -19,6 +19,11 @@ const ComplianceRule = require('./ComplianceRule');
 const FileAttachment = require('./FileAttachment');
 const DashboardMetrics = require('./DashboardMetrics');
 
+// Import symptom screening models
+const SymptomGuide = require('./SymptomGuide');
+const ScreeningSession = require('./ScreeningSession');
+const ScreeningResult = require('./ScreeningResult');
+
 module.exports = {
   User,
   SOPTemplate,
@@ -31,7 +36,7 @@ module.exports = {
   Tenant,
   Notification,
   EmailTemplate,
-  
+
   // New comprehensive models for enterprise functionality
   FormFieldDefinition,
   SystemConfiguration,
@@ -39,5 +44,10 @@ module.exports = {
   AuditLog,
   ComplianceRule,
   FileAttachment,
-  DashboardMetrics
+  DashboardMetrics,
+
+  // Symptom screening models
+  SymptomGuide,
+  ScreeningSession,
+  ScreeningResult
 };

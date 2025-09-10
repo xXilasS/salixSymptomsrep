@@ -17,6 +17,7 @@ import { UserSettingsProvider, useUserSettings } from './contexts/UserSettingsCo
 import LoginModal from './components/LoginModal.tsx';
 import Sidebar from './components/Sidebar.tsx';
 import Dashboard from './components/Dashboard.tsx';
+import SymptomDashboard from './components/SymptomDashboard.tsx';
 import SOPForms from './components/SOPForms.tsx';
 import Submissions from './components/Submissions.tsx';
 import Approvals from './components/Approvals.tsx';
@@ -39,11 +40,23 @@ import SOPStatusNotifications from './components/SOPStatusNotifications.tsx';
 import Reports from './components/Reports.tsx';
 import AdminPanel from './components/AdminPanel.tsx';
 import SecuritySettings from './pages/SecuritySettings.tsx';
+import SymptomScreening from './components/SymptomScreening.tsx';
+
+// New Symptom-focused components
+import ScreeningGuides from './components/ScreeningGuides.tsx';
+import ActiveScreenings from './components/ActiveScreenings.tsx';
+import ScreeningResultsPage from './components/ScreeningResultsPage.tsx';
+import GuideBuilder from './components/GuideBuilder.tsx';
+import Analytics from './components/Analytics.tsx';
+import PatientManagement from './components/PatientManagement.tsx';
+import ComplianceReports from './components/ComplianceReports.tsx';
+import Settings from './components/Settings.tsx';
 
 
 // Services
 import notificationService from './services/notification.service';
 import messengerService from './services/messenger.service';
+import mockUserService from './services/mockUser';
 
 // Navigation
 import { NavigationProvider, useNavigation } from './contexts/NavigationContext';
@@ -221,6 +234,26 @@ const AppContent = () => {
 
   // Check for existing token on app load
   useEffect(() => {
+    // Development mode: Auto-login with mock user for symptom screening
+    const isDev = import.meta.env.DEV;
+    if (isDev) {
+      const mockUser = mockUserService.initialize();
+      if (mockUser) {
+        console.log('🧪 Development Mode: Auto-login with mock user:', mockUser.name);
+        setUser(mockUser as any);
+        setIsLoggedIn(true);
+        return;
+      } else {
+        // Auto-login with default admin user for development
+        const defaultUser = mockUserService.getCurrentUser();
+        console.log('🧪 Development Mode: Auto-login with default user:', defaultUser.name);
+        setUser(defaultUser as any);
+        setIsLoggedIn(true);
+        return;
+      }
+    }
+
+    // Production mode: Check for existing token
     const token = localStorage.getItem('token');
     const userData = localStorage.getItem('user');
     if (token && userData) {
@@ -285,34 +318,23 @@ const AppContent = () => {
   const renderCurrentPage = () => {
     switch (currentPage) {
       case 'dashboard':
-        return (
-          <Dashboard
-            user={user}
-            onViewSubmission={viewSubmission}
-            onViewAllSubmissions={viewAllSubmissions}
-          />
-        );
-      case 'sop-forms':
-        return <SOPForms user={user} />;
-      case 'submissions':
-        return (
-          <Submissions
-            user={user}
-            selectedSubmissionId={selectedSubmissionId}
-            onClearSelection={() => setSelectedSubmissionId(null)}
-          />
-        );
-      case 'approvals':
-        return <Approvals user={user} />;
-      case 'revisions':
-        return <Revisions user={user} />;
-      case 'corrections':
-        return <SOPCorrectionManager user={user} onCorrectionComplete={() => {
-          // Refresh notifications or navigate somewhere
-          // Correction completed - handled by component
-        }} />;
-      case 'reports':
-        return <Reports user={user} />;
+        return <SymptomDashboard user={user} />;
+      case 'screening-guides':
+        return <ScreeningGuides user={user} />;
+      case 'active-screenings':
+        return <ActiveScreenings user={user} />;
+      case 'screening-results':
+        return <ScreeningResultsPage user={user} />;
+      case 'guide-builder':
+        return <GuideBuilder user={user} />;
+      case 'analytics':
+        return <Analytics user={user} />;
+      case 'patient-management':
+        return <PatientManagement user={user} />;
+      case 'compliance-reports':
+        return <ComplianceReports user={user} />;
+      case 'settings':
+        return <Settings user={user} />;
       case 'admin':
         // Demo access denied for USDA Inspector
         if (user?.role === 'USDA Inspector') {
@@ -328,13 +350,7 @@ const AppContent = () => {
       case 'security':
         return <SecuritySettings />;
       default:
-        return (
-          <Dashboard
-            user={user}
-            onViewSubmission={viewSubmission}
-            onViewAllSubmissions={viewAllSubmissions}
-          />
-        );
+        return <SymptomDashboard user={user} />;
     }
   };
 
@@ -348,43 +364,32 @@ const AppContent = () => {
       active: currentPage === 'dashboard'
     },
     {
-      id: 'sop-forms',
-      label: 'SOP Forms',
-      icon: 'fas fa-file-alt',
-      onClick: () => handlePageChange('sop-forms'),
-      active: currentPage === 'sop-forms'
+      id: 'screening-guides',
+      label: 'Guides',
+      icon: 'fas fa-list-check',
+      onClick: () => handlePageChange('screening-guides'),
+      active: currentPage === 'screening-guides'
     },
     {
-      id: 'submissions',
-      label: 'My Submissions',
-      icon: 'fas fa-paper-plane',
-      onClick: () => handlePageChange('submissions'),
-      active: currentPage === 'submissions'
+      id: 'active-screenings',
+      label: 'Active',
+      icon: 'fas fa-play-circle',
+      onClick: () => handlePageChange('active-screenings'),
+      active: currentPage === 'active-screenings'
     },
     {
-      id: 'corrections',
-      label: 'My Corrections',
-      icon: 'fas fa-exclamation-triangle',
-      onClick: () => handlePageChange('corrections'),
-      active: currentPage === 'corrections',
-      badge: 2 // Example correction count
+      id: 'screening-results',
+      label: 'Results',
+      icon: 'fas fa-clipboard-list',
+      onClick: () => handlePageChange('screening-results'),
+      active: currentPage === 'screening-results'
     },
     {
-      id: 'approvals',
-      label: 'Review & Approve',
-      icon: 'fas fa-check-circle',
-      onClick: () => handlePageChange('approvals'),
-      active: currentPage === 'approvals',
-      badge: 5, // Example approval count
-      roles: ['admin', 'qa', 'usda']
-    },
-    {
-      id: 'reports',
-      label: 'Reports',
-      icon: 'fas fa-chart-bar',
-      onClick: () => handlePageChange('reports'),
-      active: currentPage === 'reports',
-      roles: ['admin', 'usda']
+      id: 'analytics',
+      label: 'Analytics',
+      icon: 'fas fa-chart-line',
+      onClick: () => handlePageChange('analytics'),
+      active: currentPage === 'analytics'
     },
     {
       id: 'admin',
@@ -432,6 +437,29 @@ const AppContent = () => {
     <div className={`${isMobile ? 'flex flex-col h-screen mobile-full-height mobile-no-scroll' : 'flex h-screen'}`} style={{
       background: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%)'
     }}>
+      {/* Minimal Development Mode Indicator - Fixed position, unobtrusive */}
+      {import.meta.env.DEV && (
+        <div className="fixed top-2 right-2 z-50 bg-gray-800 bg-opacity-75 text-white px-2 py-1 rounded text-xs flex items-center space-x-2 shadow-lg">
+          <i className="fas fa-flask text-xs"></i>
+          <select
+            value={user?._id || ''}
+            onChange={(e) => {
+              const newUser = mockUserService.setCurrentUser(e.target.value);
+              if (newUser) {
+                setUser(newUser as any);
+              }
+            }}
+            className="bg-gray-700 text-white px-1 py-0.5 rounded text-xs border-none focus:outline-none focus:ring-1 focus:ring-gray-500"
+          >
+            {mockUserService.getAllUsers().map(u => (
+              <option key={u._id} value={u._id} className="bg-gray-700">
+                {u.name} ({u.role})
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
       {/* Mobile Header */}
       {isMobile && (
         <MobileHeader
@@ -511,6 +539,7 @@ const AppContent = () => {
                 <p className="text-sm text-gray-500 mt-1">
                   {currentPage === 'dashboard' && 'Overview of your Salix SOP documentation system'}
                   {currentPage === 'sop-forms' && 'Manage and create SOP forms with SSOP'}
+                  {currentPage === 'symptom-screening' && 'Conduct symptom screenings and compliance assessments'}
                   {currentPage === 'submissions' && 'Track your submitted SOP forms and their status'}
                   {currentPage === 'approvals' && 'Review and approve SOP submissions'}
                   {currentPage === 'revisions' && 'Track revision requests and updates'}
