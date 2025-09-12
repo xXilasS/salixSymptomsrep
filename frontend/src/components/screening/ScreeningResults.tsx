@@ -100,7 +100,7 @@ const ScreeningResults: React.FC<ScreeningResultsProps> = ({ user, onBack }) => 
             patientInfo: {
               firstName: 'John',
               lastName: 'Doe',
-              facilityName: 'Main Processing Plant'
+              facilityName: 'General Hospital Emergency Department'
             }
           }
         },
@@ -108,20 +108,21 @@ const ScreeningResults: React.FC<ScreeningResultsProps> = ({ user, onBack }) => 
           _id: '2',
           resultId: 'result_002',
           sessionId: 'session_002',
-          guideTitle: 'Temperature Monitoring',
+          guideTitle: 'Fever Assessment',
           disposition: {
-            tag: 'SAFE_TEMPERATURE',
-            category: 'compliance-pass',
-            description: 'Temperature within acceptable range',
+            tag: 'MONITOR_SYMPTOMS_HOME',
+            category: 'routine',
+            description: 'Monitor symptoms at home and return if worsens',
             severity: 'low'
           },
           riskLevel: 'minimal',
           completedAt: '2024-01-20T13:15:00Z',
-          createdBy: { name: 'Safety Manager', email: 'safety@example.com' },
+          createdBy: { name: 'Nurse Johnson', email: 'nurse.johnson@example.com' },
           session: {
             patientInfo: {
-              operatorName: 'Jane Smith',
-              facilityName: 'Cold Storage Unit A'
+              firstName: 'Jane',
+              lastName: 'Smith',
+              facilityName: 'Community Health Center'
             }
           }
         }
@@ -134,8 +135,8 @@ const ScreeningResults: React.FC<ScreeningResultsProps> = ({ user, onBack }) => 
   const getDispositionColor = (category: string, severity: string) => {
     if (category === 'emergency' || severity === 'critical') return 'bg-red-100 text-red-800';
     if (category === 'urgent' || severity === 'high') return 'bg-orange-100 text-orange-800';
-    if (category === 'compliance-fail') return 'bg-red-100 text-red-800';
-    if (category === 'compliance-pass') return 'bg-green-100 text-green-800';
+    if (category === 'routine' || severity === 'low') return 'bg-green-100 text-green-800';
+    if (category === 'follow-up' || severity === 'medium') return 'bg-yellow-100 text-yellow-800';
     return 'bg-blue-100 text-blue-800';
   };
 
@@ -255,8 +256,8 @@ const ScreeningResults: React.FC<ScreeningResultsProps> = ({ user, onBack }) => 
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Screening Results</h2>
-          <p className="text-gray-600 mt-1">View and manage screening history</p>
+          <h1 className="text-2xl font-bold text-gray-900">Results & History</h1>
+          <p className="text-gray-600 mt-1">View completed screening results and historical data</p>
         </div>
         <button
           onClick={onBack}
@@ -282,9 +283,20 @@ const ScreeningResults: React.FC<ScreeningResultsProps> = ({ user, onBack }) => 
               <option value="">All Dispositions</option>
               <option value="ER_NOW">Emergency</option>
               <option value="URGENT_CARE_NOW">Urgent Care</option>
-              <option value="APPT_WITHIN_24_48H_PCP">Routine Appointment</option>
-              <option value="SAFE_TEMPERATURE">Safe Temperature</option>
-              <option value="COMPLIANCE_APPROVED">Compliance Approved</option>
+              <option value="NURSE_TRIAGE_IMMEDIATE">Nurse Triage Immediate</option>
+              <option value="APPT_WITHIN_24H_PCP">Appointment Within 24H</option>
+              <option value="APPT_WITHIN_48H_PCP">Appointment Within 48H</option>
+              <option value="NURSE_TRIAGE_WITHIN_4H">Nurse Triage Within 4H</option>
+              <option value="MONITOR_SYMPTOMS_HOME">Monitor Symptoms at Home</option>
+              <option value="SELF_CARE_HOME_REMEDIES">Self Care Home Remedies</option>
+              <option value="FOLLOW_UP_REQUIRED">Follow Up Required</option>
+              <option value="TELEHEALTH_CONSULTATION">Telehealth Consultation</option>
+              <option value="SPECIALIST_REFERRAL">Specialist Referral</option>
+              <option value="PHARMACY_CONSULTATION">Pharmacy Consultation</option>
+              <option value="RETURN_IF_WORSENS">Return If Worsens</option>
+              <option value="SCHEDULE_ROUTINE_FOLLOWUP">Schedule Routine Follow-up</option>
+              <option value="CONTINUE_CURRENT_TREATMENT">Continue Current Treatment</option>
+              <option value="MEDICATION_ADJUSTMENT_NEEDED">Medication Adjustment Needed</option>
             </select>
           </div>
 
